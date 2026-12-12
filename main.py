@@ -1,20 +1,24 @@
 """Your wallet, the day after payday: one honest line.
 
-The wallet survived the responsible bills. It did not survive the
-sale, the uninstalled games, or the generously tipped ramen.
-Deterministic by design: one line, printed exactly, every run.
+Payday did not go on a spree. It renewed a storage unit full of
+decisions the owner no longer wants to look at, and the wallet is
+left curating them on $9.27. Deterministic by design: one line,
+printed exactly, every run.
 """
 
 import os
 
 LINE = (
-    "I survived rent and the electric bill, then died for a $47.83 "
-    "Steam sale — eleven games you'll install 'someday' and one ramen "
-    "delivery with a $9 tip."
+    "Payday renewed the $164.50 storage unit: one hated couch, "
+    "skis used once, and four boxes labeled 'misc' — I'm $9.27, "
+    "curator of a museum of former decisions."
 )
 
 
 def main() -> None:
+    # The brief caps the line at 200 characters; fail loudly in
+    # development rather than ever printing an over-long entry.
+    assert len(LINE) <= 199, len(LINE)
     print(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
